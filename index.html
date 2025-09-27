@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>JobConnector - Student Portal</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+  :root {
+    --primary: #2563eb;
+    --accent: #f59e0b;
+    --dark: #1e293b;
+    --light: #f8fafc;
+  }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f1f5f9;
+    color: var(--dark);
+  }
+  header {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    top: 0;
+  }
+  .container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+  }
+  nav.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+  }
+  .logo {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1.7rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+  }
+  .logo i {
+    margin-right: 8px;
+    font-size: 2rem;
+  }
+  ul.nav-links {
+    display: flex;
+    list-style: none;
+  }
+  ul.nav-links li {
+    margin-left: 30px;
+  }
+  ul.nav-links a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    transition: color 0.3s ease;
+    padding: 6px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  ul.nav-links a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  ul.nav-links a.active {
+    color: white;
+    background-color: var(--accent);
+    font-weight: 700;
+  }
+  .nav-btns {
+    display: flex;
+    gap: 12px;
+  }
+  .btn, button {
+    cursor: pointer;
+    padding: 12px 24px;
+    border-radius: 30px;
+    border: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.03em;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-image: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: white;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.2);
+    text-decoration: none;
+  }
+  .btn-outline {
+    background: transparent;
+    border: 2px solid #2563eb;
+    color: #2563eb;
+    box-shadow: none;
+  }
+  .btn:hover, .btn-outline:hover {
+    background-image: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+    color: #fbbf24;
+    border-color: #fbbf24;
+    text-shadow: none;
+  }
+  .btn i {
+    font-size: 1.25rem;
+    font-weight: bold;
+    line-height: 0;
+    margin-left: 4px;
+    transition: transform 0.2s;
+  }
+  .btn:hover i {
+    transform: translateX(4px);
+  }
+  main {
+    padding: 160px 0 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  section.hero {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  section.hero h1 {
+    font-size: 2.8rem;
+    margin-bottom: 12px;
+    color: var(--primary);
+  }
+  section.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+  }
+  .search-box {
+    max-width: 450px;
+    margin: 0 auto 50px auto;
+    padding: 25px 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+  }
+  form.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+  form.search-form .form-group {
+    flex: 1 1 140px;
+    display: flex;
+    flex-direction: column;
+  }
+  form.search-form label {
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  form.search-form input,
+  form.search-form select {
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+  }
+  section.opportunities {
+    margin-bottom: 60px;
+  }
+  h2.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--primary);
+  }
+  .job-listings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+    gap: 26px;
+  }
+  .job-card {
+    background: white;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border-top: 3px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .job-header, .job-details {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .job-info h3 {
+    font-size: 1.17rem;
+    margin: 0;
+    color: var(--primary);
+  }
+  .job-info .company {
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .job-type {
+    background: var(--light);
+    color: var(--primary);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .job-details span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    color: var(--dark);
+  }
+  .salary {
+    color: #10b981;
+    font-weight: 700;
+  }
+  .job-description {
+    flex-grow: 1;
+    margin-bottom: 18px;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .job-card button {
+    align-self: flex-start;
+  }
+  /* Post Job Form Styles */
+  #post-job {
+    max-width: 460px;
+    margin: 50px auto 80px auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(37,99,235,0.07);
+    padding: 24px 20px;
+    clear: both;
+  }
+  #post-job h2 {
+    text-align: center;
+    margin-bottom: 14px;
+    color: #2563eb;
+  }
+  #postJobForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  #postJobForm input, #postJobForm select, #postJobForm textarea {
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    padding: 9px 10px;
+    font-size: 1em;
+  }
+  #postJobForm textarea { min-height: 45px; }
+  #postJobForm button { margin-top: 12px; }
+
+  /* Modal Styles */
+  .modal-bg {
+    display: none;
+    background: rgba(30,41,59,0.62);
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+  }
+  .modal {
+    background: white;
+    border-radius: 8px;
+    padding: 22px 28px 60px 28px;
+    width: 350px;
+    max-width: 95vw;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+  }
+  .modal h2 {
+    margin-bottom: 18px;
+    color: var(--primary);
+  }
+  .modal label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .modal input {
+    width: 100%;
+    padding: 9px 11px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+  .modal button {
+    padding: 12px 0;
+    border-radius: 30px;
+    background-image: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: white;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .modal button:hover {
+    background-image: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+  }
+  .modal button i {
+    font-size: 1.25rem;
+    font-weight: bold;
+    line-height: 0;
+  }
+  .modal-close {
+    margin-top: 12px;
+    margin-left: 0;
+    background: #f59e0b;
+    color: white;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    padding: 12px 24px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.6);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+  }
+  .modal-close:hover {
+    background: #db7f00;
+    box-shadow: 0 6px 22px rgba(219, 127, 0, 0.8);
+  }
+  .error-msg {
+    color: red;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+  }
+  .success-msg {
+    color: green;
+    font-weight: 600;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  @media (max-width: 600px) {
+    ul.nav-links {
+      display: none;
+    }
+    .nav-btns {
+      gap: 8px;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <nav class="navbar">
+      <a href="#" class="logo"><i class="fas fa-handshake"></i>JobConnector</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-item active">Home</a></li>
+        <li><a href="#opportunities" class="nav-item">Opportunities</a></li>
+        <li><a href="#post-job" class="nav-item">Post a Job</a></li>
+      </ul>
+      <div class="nav-btns" id="nav-auth">
+        <a href="#" class="btn btn-outline" id="login-btn">Login <i class="fas fa-sign-in-alt"></i></a>
+        <a href="#" class="btn" id="signup-btn">Register <i class="fas fa-user-plus"></i></a>
+      </div>
+      <div class="nav-btns" id="nav-user" style="display:none;">
+        <span id="user-greeting" style="font-weight:600; margin-right:15px;"></span>
+        <a href="#" class="btn btn-outline" id="logout-btn">Logout <i class="fas fa-sign-out-alt"></i></a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+<section id="home" class="hero">
+  <h1>Student Career Portal</h1>
+  <p>Unlock paid internships and fresher jobs with leading companies. Your campus-to-corporate journey starts here!</p>
+</section>
+
+<section id="opportunities" class="section opportunities">
+  <div class="container">
+    <h2 class="section-title">Opportunities - Jobs & Internships</h2>
+    <div class="search-box">
+      <form id="job-search" class="search-form">
+        <div class="form-group">
+          <label for="searchTitle">Job Title</label>
+          <input type="text" id="searchTitle" placeholder="e.g. Software Developer, Web Developer" />
+        </div>
+        <div class="form-group">
+          <label for="searchCity">City</label>
+          <input type="text" id="searchCity" placeholder="e.g. Bangalore, Mumbai" />
+        </div>
+        <div class="form-group">
+          <label for="searchType">Type</label>
+          <select id="searchType">
+            <option value="">All Types</option>
+            <option value="Full-Time">Full-Time</option>
+            <option value="Part-Time">Part-Time</option>
+            <option value="Internship">Internship</option>
+          </select>
+        </div>
+        <div class="form-group" style="flex-basis:100%; text-align:center;">
+          <button type="submit" class="btn">Search <i class="fas fa-search"></i></button>
+        </div>
+      </form>
+    </div>
+    <div class="job-listings" id="jobResults"></div>
+  </div>
+</section>
+
+<!-- Post Job Form at the end -->
+<section id="post-job">
+  <h2>Post a New Job</h2>
+  <form id="postJobForm">
+    <input type="text" id="jobTitle" placeholder="Job Title" required>
+    <input type="text" id="jobCompany" placeholder="Company Name" required>
+    <input type="text" id="jobCity" placeholder="City" required>
+    <select id="jobType" required>
+      <option value="">Select Type</option>
+      <option value="Full-Time">Full-Time</option>
+      <option value="Part-Time">Part-Time</option>
+      <option value="Internship">Internship</option>
+    </select>
+    <input type="text" id="jobSalary" placeholder="Salary" required>
+    <textarea id="jobDetails" placeholder="Job Description" required></textarea>
+    <button type="submit" class="btn">Post Job</button>
+  </form>
+</section>
+</main>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal" id="loginModal">
+    <h2>Login</h2>
+    <div class="error-msg" id="loginError"></div>
+    <input type="text" id="loginEmail" placeholder="Email" />
+    <input type="password" id="loginPassword" placeholder="Password" />
+    <button id="loginSubmit" class="btn" style="margin-right: 12px;">Sign In <i class="fas fa-sign-in-alt"></i></button>
+    <button class="modal-close" type="button" title="Cancel">Cancel</button>
+  </div>
+  <div class="modal" id="signupModal" style="display:none;">
+    <h2>Sign Up</h2>
+    <div class="error-msg" id="signupError"></div>
+    <input type="text" id="signupName" placeholder="Full Name" />
+    <input type="email" id="signupEmail" placeholder="Email" />
+    <input type="password" id="signupPassword" placeholder="Password" />
+    <button id="signupSubmit" class="btn" style="margin-right: 12px;">Register <i class="fas fa-user-plus"></i></button>
+    <button class="modal-close" type="button" title="Cancel">Cancel</button>
+  </div>
+  <div class="modal" id="jobModal" style="display:none;">
+    <div id="jobDetailContent"></div>
+    <button class="modal-close" type="button" title="Close">Close</button>
+  </div>
+</div>
+
+<script>
+const jobsData = [
+  { id:1, title:"Software Developer Intern", city:"Bangalore", type:"Internship", company:"Infosys", salary:"₹18,000/mo", details:"Work with senior developers on real projects. Timing: 9 AM - 5 PM. Open for CS/IT students.", skills:"C, Java, Python" },
+  { id:2, title:"Marketing Intern", city:"Hyderabad", type:"Internship", company:"DigiMark", salary:"₹15,000/mo", details:"Assist in online marketing campaigns. Timing: 10 AM - 4 PM. Suitable for diverse backgrounds.", skills:"Digital Marketing, Social Media" },
+  { id:3, title:"Customer Support Executive", city:"Pune", type:"Part-Time", company:"SolveIT", salary:"₹22,000/mo", details:"Evening shift (4 PM - 9 PM). Support and troubleshoot customer issues.", skills:"Communication, Problem Solving" },
+  { id:4, title:"Junior Developer", city:"Chennai", type:"Full-Time", company:"HCL", salary:"₹4,00,000/yr", details:"Fresher role for software development. Timing: 9 AM - 6 PM. Graduate of 2024/2025.", skills:"HTML, CSS, JavaScript" },
+  { id:5, title:"Graphic Designer", city:"Kolkata", type:"Part-Time", company:"DesignCube", salary:"₹19,000/mo", details:"Create visual materials. Flexible timings.", skills:"Photoshop, Illustrator" },
+  { id:6, title:"Content Writer Intern", city:"Bangalore", type:"Internship", company:"Wordy", salary:"₹13,500/mo", details:"Write blog and website content. Timing: 11 AM - 5 PM. Open for all degree students.", skills:"English, Content Writing" },
+  { id:7, title:"Sales Executive", city:"Delhi", type:"Full-Time", company:"QuickSales", salary:"₹3,50,000/yr", details:"Field sales and reporting. Timing: 9 AM - 6 PM. Training provided.", skills:"Sales, MS Office" },
+  { id:8, title:"App Developer Intern", city:"Mumbai", type:"Internship", company:"AppNation", salary:"₹16,000/mo", details:"Basic app development tasks. Timing: 10 AM - 5 PM. Final year students welcome.", skills:"Android, iOS, Flutter" },
+  { id:9, title:"Web Developer", city:"Bangalore", type:"Full-Time", company:"WebWorks", salary:"₹5,50,000/yr", details:"Develop responsive websites and maintain backend services. Timing: 9 AM - 6 PM.", skills:"HTML, CSS, JavaScript, Node.js" },
+  { id:10, title:"Front-end Developer", city:"Mumbai", type:"Full-Time", company:"CreativeTech", salary:"₹4,75,000/yr", details:"Build user interfaces with React.js and ensure maximum performance. Timing: 10 AM - 7 PM.", skills:"React, JavaScript, CSS" }
+];
+let users = JSON.parse(localStorage.getItem("users")) || [];
+let currentUser = JSON.parse(localStorage.getItem("currentUser")) || null;
+const navAuth = document.getElementById("nav-auth");
+const navUser = document.getElementById("nav-user");
+const userGreeting = document.getElementById("user-greeting");
+function updateAuthUI() {
+  if(currentUser) {
+    navAuth.style.display = "none";
+    navUser.style.display = "flex";
+    userGreeting.textContent = `Hello, ${currentUser.name}`;
+  } else {
+    navAuth.style.display = "flex";
+    navUser.style.display = "none";
+    userGreeting.textContent = "";
+  }
+}
+const modalBg = document.getElementById("modalBg");
+const loginModal = document.getElementById("loginModal");
+const signupModal = document.getElementById("signupModal");
+const jobModal = document.getElementById("jobModal");
+const jobDetailContent = document.getElementById("jobDetailContent");
+document.getElementById("login-btn").onclick = () => openModal("login");
+document.getElementById("signup-btn").onclick = () => openModal("signup");
+document.querySelectorAll(".modal-close").forEach(btn => {
+  btn.onclick = closeModal;
+});
+window.onclick = e => {
+  if(e.target === modalBg) closeModal();
+};
+function openModal(type) {
+  clearAuthMessages();
+  modalBg.style.display = "flex";
+  loginModal.style.display = "none";
+  signupModal.style.display = "none";
+  jobModal.style.display = "none";
+  if(type === "login") loginModal.style.display = "block";
+  else if(type === "signup") signupModal.style.display = "block";
+}
+function closeModal() {
+  modalBg.style.display = "none";
+}
+function clearAuthMessages() {
+  document.getElementById("loginError").textContent = "";
+  document.getElementById("signupError").textContent = "";
+}
+document.getElementById("loginSubmit").onclick = function () {
+  let email = document.getElementById("loginEmail").value.trim();
+  let pass = document.getElementById("loginPassword").value.trim();
+  const err = document.getElementById("loginError");
+  if(!email || !pass) {
+    err.textContent = "Please fill in all fields.";
+    return;
+  }
+  const user = users.find(u => u.email === email && u.password === pass);
+  if(user) {
+    currentUser = user;
+    localStorage.setItem("currentUser", JSON.stringify(currentUser));
+    updateAuthUI();
+    closeModal();
+  } else {
+    err.textContent = "Invalid login credentials.";
+  }
+};
+document.getElementById("signupSubmit").onclick = function () {
+  let name = document.getElementById("signupName").value.trim();
+  let email = document.getElementById("signupEmail").value.trim();
+  let pass = document.getElementById("signupPassword").value.trim();
+  const err = document.getElementById("signupError");
+  if(!name || !email || !pass) {
+    err.textContent = "Fill all fields.";
+    return;
+  }
+  if(users.some(u => u.email === email)) {
+    err.textContent = "Email already registered.";
+    return;
+  }
+  users.push({ name, email, password: pass });
+  localStorage.setItem("users", JSON.stringify(users));
+  currentUser = { name, email };
+  localStorage.setItem("currentUser", JSON.stringify(currentUser));
+  updateAuthUI();
+  closeModal();
+};
+document.getElementById("logout-btn").onclick = function () {
+  currentUser = null;
+  localStorage.removeItem("currentUser");
+  updateAuthUI();
+};
+const jobResults = document.getElementById("jobResults");
+const searchForm = document.getElementById("job-search");
+function renderJobs(jobsList) {
+  jobResults.innerHTML = "";
+  if(jobsList.length === 0) {
+    jobResults.innerHTML = `<p class="no-results">No jobs found matching your criteria.</p>`;
+    return;
+  }
+  jobsList.forEach(j => {
+    const div = document.createElement("div");
+    div.className = "job-card";
+    div.innerHTML = `
+        <div class="job-header">
+          <div class="job-info">
+            <h3>${j.title}</h3>
+            <p class="company">${j.company}</p>
+          </div>
+          <span class="job-type">${j.type}</span>
+        </div>
+        <div class="job-details">
+          <span><i class="fas fa-map-marker-alt"></i> ${j.city}</span>
+          <span class="salary"><i class="fas fa-rupee-sign"></i> ${j.salary}</span>
+        </div>
+        <p class="job-description">${j.details.substring(0, 80)}...</p>
+        <button class="btn">View Details <i class="fas fa-arrow-right"></i></button>
+    `;
+    div.querySelector('button').addEventListener('click', () => showJobDetail(j.id));
+    jobResults.appendChild(div);
+  });
+}
+function showJobDetail(id) {
+  const job = jobsData.find(j => j.id === id);
+  jobDetailContent.innerHTML = `
+    <h2>${job.title} at ${job.company}</h2>
+    <p><strong>Location:</strong> ${job.city}</p>
+    <p><strong>Type:</strong> ${job.type}</p>
+    <p><strong>Salary:</strong> ${job.salary}</p>
+    <p><strong>Skills Required:</strong> ${job.skills}</p>
+    <p>${job.details}</p>
+    ${currentUser ? 
+      '<button class="btn" onclick="applyJob('+job.id+')">Apply Now <i class="fas fa-paper-plane"></i></button>' :
+      '<p>Please login to apply for jobs.</p>'}
+  `;
+  modalBg.style.display = "flex";
+  loginModal.style.display = "none";
+  signupModal.style.display = "none";
+  jobModal.style.display = "flex";
+}
+function applyJob(id) {
+  alert("Application sent successfully!");
+  closeModal();
+}
+searchForm.onsubmit = (e) => {
+  e.preventDefault();
+  let title = document.getElementById("searchTitle").value.toLowerCase();
+  let city = document.getElementById("searchCity").value.toLowerCase();
+  let type = document.getElementById("searchType").value;
+  const filtered = jobsData.filter(j => {
+    const matchesTitle = title === "" || j.title.toLowerCase().includes(title);
+    const matchesCity = city === "" || j.city.toLowerCase().includes(city);
+    const matchesType = !type || type === "" || j.type === type;
+    return matchesTitle && matchesCity && matchesType;
+  });
+  renderJobs(filtered);
+};
+document.getElementById("postJobForm").onsubmit = function(e) {
+  e.preventDefault();
+  const newJob = {
+    id: Math.floor(Math.random() * 1000000),
+    title: document.getElementById("jobTitle").value,
+    company: document.getElementById("jobCompany").value,
+    city: document.getElementById("jobCity").value,
+    type: document.getElementById("jobType").value,
+    salary: document.getElementById("jobSalary").value,
+    details: document.getElementById("jobDetails").value,
+    skills: ""
+  };
+  jobsData.unshift(newJob);
+  renderJobs(jobsData);
+  e.target.reset();
+  alert("Job posted successfully!");
+};
+document.querySelectorAll('ul.nav-links a').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const targetId = this.getAttribute('href').substring(1);
+    const targetElement = document.getElementById(targetId);
+    if(targetElement) {
+      targetElement.scrollIntoView({ behavior: 'smooth' });
+      document.querySelectorAll('ul.nav-links a').forEach(a => a.classList.remove('active'));
+      this.classList.add('active');
+    }
+  });
+});
+updateAuthUI();
+renderJobs(jobsData);
+</script>
+</body>
+</html>
